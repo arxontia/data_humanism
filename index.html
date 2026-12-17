@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Humanism – Το δικό σου πορτρέτο δεδομένων</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f1e3; --card:#fffdf7; --ink:#1d1b18; --muted:#6b655b; --line:#e3dac6;
+  --red:#d62828; --yellow:#f2b62e; --blue:#3fa7e0; --teal:#3bb38a; --pink:#e0457b;
+  --serif:"Literata", Georgia, serif; --sans:"Commissioner", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:21px}
+p{margin:0 0 1em}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:80px 0;border-bottom:1px dashed var(--line)}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:10px}
+.lead{font-size:19px;color:#3a362f;max-width:720px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(247,241,227,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav .brand{font-family:var(--serif);font-weight:700;margin-right:14px;white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a.on{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding:90px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.02em}
+.hero h1 em{color:var(--red);font-style:italic}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+
+/* cards */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+
+/* data traces */
+.trace{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.2s;position:relative;min-height:150px}
+.trace .ico{font-size:30px}
+.trace b{display:block;font-family:var(--serif);font-size:19px;margin:6px 0}
+.trace .more{display:none;font-size:15px;color:#3a362f}
+.trace.open{border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.trace.open .more{display:block}
+.trace .hint{font-size:13px;color:var(--muted)}
+.trace.open .hint{display:none}
+
+/* timeline */
+.tl{display:flex;gap:0;margin:30px 0 18px;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:26px;height:2px;background:var(--ink)}
+.tl button{flex:1;background:none;border:0;position:relative;padding-top:0;text-align:center}
+.tl .dot{display:block;width:52px;height:52px;border-radius:50%;margin:0 auto 8px;border:2px solid var(--ink);background:var(--card);font-family:var(--serif);font-weight:700;line-height:48px;font-size:14px;transition:.2s}
+.tl button.on .dot{background:var(--ink);color:var(--paper);transform:scale(1.1)}
+.tl .nm{font-weight:600;font-size:15px}
+.tl-body{min-height:120px}
+
+/* compare toggle */
+.switch{display:inline-flex;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:4px;margin:16px 0 22px}
+.switch button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:600}
+.switch button.on{background:var(--ink);color:var(--paper)}
+.cmp .card{transition:.3s}
+.cmp .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cmp .val{font-family:var(--serif);font-size:20px;margin-top:4px}
+.cmp.human .card{background:#fff6e0;border-color:var(--yellow)}
+
+/* principles */
+.pr{cursor:pointer;user-select:none}
+.pr .num{font-family:var(--serif);font-size:42px;line-height:1;color:var(--line)}
+.pr.open .num{color:var(--red)}
+.pr .body{max-height:0;overflow:hidden;transition:max-height .35s;color:#3a362f;font-size:15px}
+.pr.open .body{max-height:260px;margin-top:8px}
+.pr .plus{float:right;font-size:22px;transition:.2s}
+.pr.open .plus{transform:rotate(45deg)}
+
+/* quiz */
+.quiz .q{margin-bottom:22px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.quiz .opts button{border:1.5px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 14px}
+.quiz .opts button.ok{background:var(--teal);color:#fff;border-color:var(--teal)}
+.quiz .opts button.no{background:#f6d5d5;border-color:var(--red)}
+.quiz .fb{font-size:15px;color:var(--muted);margin-top:6px;min-height:1.2em}
+
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:30px}
+.qpanel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qnum{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.qtitle{font-family:var(--serif);font-size:28px;margin:6px 0 8px}
+.qtext{color:#3a362f;font-size:16px}
+.opts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;transition:.15s;font-size:15px}
+.opt svg{flex:none}
+.opt:hover{border-color:var(--ink)}
+.opt.on{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);background:#fffaf0}
+.field{margin:16px 0}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field select,.field input[type=number]{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;min-width:200px}
+.rangeRow{display:flex;align-items:center;gap:14px}
+.rangeRow input[type=range]{flex:1;accent-color:var(--red)}
+.rangeRow output{font-family:var(--serif);font-size:30px;min-width:56px;text-align:center}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.qnav button{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:9px 20px;font-weight:600}
+.qnav button.primary{background:var(--ink);color:var(--paper)}
+.qnav button:disabled{opacity:.35;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}
+.chips button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600}
+.chips button.done{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button.cur{outline:2px solid var(--red);outline-offset:2px}
+.canvasBox{position:sticky;top:80px}
+.canvasBox .paper{background:#fff;border-radius:6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);padding:10px}
+.canvasBox svg#portrait{width:100%;height:auto;display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tools button{border:1.5px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.legendOut{margin-top:14px;font-size:14px;color:var(--muted)}
+.legendOut span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:3px 4px 0 0;color:var(--ink)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* question sheet */
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.sheet .card{padding:18px}
+.sheet .n{font-family:var(--serif);color:var(--red);font-weight:700}
+.sheet h4{margin:2px 0 6px;font-family:var(--serif);font-size:18px}
+.sheet p{font-size:14px;color:#3a362f;margin-bottom:8px}
+.sheet .lg{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.sheet .lg div{display:flex;align-items:center;gap:8px}
+
+/* reflection */
+.refl textarea{width:100%;min-height:80px;font:inherit;font-size:15px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;resize:vertical;margin-top:6px}
+.refl .card h3{font-size:18px}
+blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,34px);margin:0;max-width:820px}
+footer{padding:50px 0;font-size:14px;color:var(--muted)}
+footer a{color:var(--ink)}
+
+@media (max-width:900px){
+  .hero,.builder{grid-template-columns:1fr}
+  .g4,.g3,.sheet{grid-template-columns:repeat(2,1fr)}
+  .canvasBox{position:static}
+}
+@media (max-width:560px){ .g4,.g3,.g2,.sheet{grid-template-columns:1fr} .tl .nm{font-size:12px} }
+
+@media print{
+  body{background:#fff}
+  nav,section:not(#sheet),footer,.noprint{display:none!important}
+  #sheet{padding:0;border:0}
+  .sheet{grid-template-columns:repeat(3,1fr)}
+  .sheet .card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">Data Humanism</span>
+  <a href="#intro">Αρχή</a>
+  <a href="#data">Δεδομένα</a>
+  <a href="#history">Ιστορία</a>
+  <a href="#lupi">Giorgia Lupi</a>
+  <a href="#principles">Αρχές</a>
+  <a href="#quiz">Κουίζ</a>
+  <a href="#activity">Το πορτρέτο σου</a>
+  <a href="#sheet">Οι ερωτήσεις</a>
+  <a href="#reflect">Αναστοχασμός</a>
+</div></nav>
+
+<!-- HERO -->
+<header id="intro" class="wrap hero">
+  <div>
+    <div class="kicker">με τη Giorgia Lupi</div>
+    <h1>Data <em>Humanism</em></h1>
+    <p class="lead">Τα δεδομένα δεν είναι μόνο αριθμοί σε πίνακες. Είναι ίχνη από τις συνήθειες, τις επιλογές και τις ιστορίες μας. Το <b>data humanism</b> είναι ένας τρόπος να τα βλέπουμε πιο ανθρώπινα: να τα κάνουμε κατανοητά, προσωπικά και γεμάτα νόημα.</p>
+    <div class="btn-row">
+      <a class="btn" href="#data">Ξεκινάμε ↓</a>
+      <a class="btn ghost" href="#activity">Πήγαινε στη δραστηριότητα</a>
+    </div>
+  </div>
+  <div class="paper" style="background:#fff;border-radius:6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);padding:10px;transform:rotate(2deg)">
+    <svg id="heroPortrait" viewBox="0 0 400 400"></svg>
+  </div>
+</header>
+
+<!-- WHAT IS DATA -->
+<section id="data"><div class="wrap">
+  <div class="kicker">1 · Τι είναι τα δεδομένα;</div>
+  <h2>Παράγεις δεδομένα κάθε μέρα</h2>
+  <p class="lead">Δεδομένα είναι οι πληροφορίες που συλλέγουμε, συνήθως ως αριθμούς: από τον καιρό μέχρι τα βήματα που κάνεις. Μας βοηθούν να καταλάβουμε τον κόσμο, αλλά και οι εταιρείες τα χρησιμοποιούν για να μας προτείνουν τι να αγοράσουμε ή να δούμε. <b>Πάτησε σε κάθε κάρτα.</b></p>
+  <div class="grid g4" id="traces"></div>
+</div></section>
+
+<!-- HISTORY -->
+<section id="history"><div class="wrap">
+  <div class="kicker">2 · Η οπτικοποίηση δεδομένων</div>
+  <h2>Από τους αριθμούς στις εικόνες</h2>
+  <p class="lead">Η οπτικοποίηση μετατρέπει τους αριθμούς σε εικόνες, για να δούμε μοτίβα και τάσεις. Γνώρισε τρεις πρωτοπόρους:</p>
+  <div class="tl" id="tl"></div>
+  <div class="card tl-body" id="tlBody"></div>
+</div></section>
+
+<!-- LUPI -->
+<section id="lupi"><div class="wrap">
+  <div class="kicker">3 · Η ματιά της Giorgia Lupi</div>
+  <h2>Λιγότερο «εντυπωσιακό», περισσότερο ανθρώπινο</h2>
+  <p class="lead">Η Giorgia Lupi είναι σχεδιάστρια πληροφορίας (συνίδρυσε το στούντιο Accurat). Θέλει να συνδέσει τα δεδομένα με την πραγματική ζωή. Πολλά infographics μοιάζουν «cool», αλλά είναι δυσνόητα ή απλοποιούν υπερβολικά σύνθετα θέματα. Σύγκρινε τις δύο προσεγγίσεις:</p>
+  <div class="switch" id="cmpSwitch">
+    <button data-k="cool" class="on">«Cool» infographic</button>
+    <button data-k="human">Data humanism</button>
+  </div>
+  <div class="grid g4 cmp" id="cmp"></div>
+</div></section>
+
+<!-- PRINCIPLES -->
+<section id="principles"><div class="wrap">
+  <div class="kicker">4 · Οι βασικές ιδέες</div>
+  <h2>Πέντε αρχές του data humanism</h2>
+  <p class="lead">Πάτησε σε κάθε αρχή για να την ανοίξεις.</p>
+  <div class="grid g3" id="prs"></div>
+</div></section>
+
+<!-- QUIZ -->
+<section id="quiz"><div class="wrap">
+  <div class="kicker">5 · Γρήγορος έλεγχος</div>
+  <h2>Το κατάλαβες;</h2>
+  <div class="card quiz" id="quizBox"></div>
+</div></section>
+
+<!-- ACTIVITY -->
+<section id="activity"><div class="wrap">
+  <div class="kicker">6 · Η δραστηριότητά μας</div>
+  <h2>Φτιάξε το δικό σου πορτρέτο δεδομένων</h2>
+  <p class="lead">Ένα <b>data portrait</b> είναι σαν μια selfie φτιαγμένη από δεδομένα. Απάντησε σε 15 ερωτήσεις για τη ζωή σου· κάθε απάντηση γίνεται ένα σχήμα, μια γραμμή ή ένα χρώμα. Δεν υπάρχει σωστό ή λάθος, και οι ατέλειες είναι ευπρόσδεκτες!</p>
+  <div class="builder">
+    <div class="qpanel">
+      <div class="progress"><i id="prog"></i></div>
+      <div class="qnum" id="qnum"></div>
+      <div class="qtitle" id="qtitle"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="qinput"></div>
+      <div class="qnav">
+        <button id="prevBtn">← Πίσω</button>
+        <button id="nextBtn" class="primary">Επόμενη →</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="canvasBox">
+      <div class="paper"><svg id="portrait" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div class="tools">
+        <button id="dlPng">⬇ Αποθήκευση PNG</button>
+        <button id="dlSvg">⬇ SVG</button>
+        <button id="randBtn">🎲 Τυχαίο παράδειγμα</button>
+        <button id="resetBtn">↺ Από την αρχή</button>
+      </div>
+      <div class="legendOut" id="legendOut"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- QUESTION SHEET -->
+<section id="sheet"><div class="wrap">
+  <div class="kicker noprint">7 · Φύλλο εργασίας</div>
+  <h2>Οι ερωτήσεις που θέτουμε</h2>
+  <p class="lead">Όλες οι ερωτήσεις μαζί με τον «κώδικα» σχεδίασης. Μπορείς να το τυπώσεις και να ζωγραφίσετε στο χαρτί με μαρκαδόρους και ξυλομπογιές.</p>
+  <button class="btn noprint" onclick="window.print()">🖨 Εκτύπωση φύλλου</button>
+  <div class="sheet" id="sheetGrid"></div>
+</div></section>
+
+<!-- REFLECTION -->
+<section id="reflect"><div class="wrap">
+  <div class="kicker">8 · Μοιραζόμαστε & αναστοχαζόμαστε</div>
+  <h2>Τι σου έμαθε το πορτρέτο σου;</h2>
+  <div class="grid g3" style="margin-bottom:26px">
+    <div class="card"><h3>👀 Δείξ' το στην τάξη</h3><p style="font-size:15px">Μοιράσου το πορτρέτο σου και εξήγησε τι σημαίνει κάθε κομμάτι.</p></div>
+    <div class="card"><h3>🔍 Μάντεψε τον άλλον</h3><p style="font-size:15px">Ανταλλάξτε πορτρέτα: μπορείς να «διαβάσεις» το πορτρέτο του διπλανού σου με το υπόμνημα;</p></div>
+    <div class="card"><h3>💬 Συζητήστε</h3><p style="font-size:15px">Τα δεδομένα πρέπει να ανοίγουν κουβέντες, όχι να τις κλείνουν.</p></div>
+  </div>
+  <div class="grid g2 refl" id="reflGrid"></div>
+  <div class="btn-row"><button class="btn ghost" id="copyRefl">📋 Αντιγραφή απαντήσεων</button></div>
+</div></section>
+
+<section style="border:0"><div class="wrap">
+  <blockquote>«Πρέπει να φέρουμε τα δεδομένα στη ζωή, στην ανθρώπινη ζωή.»</blockquote>
+  <p style="margin-top:12px;color:var(--muted)">— Giorgia Lupi, <i>Data Humanism: My Manifesto for a New Data World</i></p>
+  <div class="grid g3" style="margin-top:30px">
+    <div class="card">Το data humanism συνδέει τα δεδομένα με την πραγματική ζωή.</div>
+    <div class="card">Μας βοηθά να βλέπουμε τα δεδομένα ως κάτι ζωντανό και ανθρώπινο.</div>
+    <div class="card">Αγκάλιασε τα δεδομένα σου και πες τη δική σου ιστορία.</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  Πηγές: <a href="https://ideas.ted.com/how-to-draw-your-own-selfie-using-your-personal-data/" target="_blank">TED Ideas – How to draw your own selfie using your personal data</a> ·
+  <a href="https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold" target="_blank">Giorgia Lupi – Data Humanism manifesto</a>
+</div></footer>
+
+<script>
+/* ---------------- intro content ---------------- */
+const traces=[
+ {i:"👟",t:"Βήματα",d:"Το κινητό ή το ρολόι μετράει πόσα βήματα κάνεις. Κάθε μέρα γίνεται ένας αριθμός, κι όλες μαζί δείχνουν πόσο κινείσαι."},
+ {i:"🛒",t:"Αγορές",d:"Τα ηλεκτρονικά καταστήματα θυμούνται τι αγόρασες και τι αγόρασαν άτομα με παρόμοια γούστα, για να σου προτείνουν τι να βάλεις στο καλάθι."},
+ {i:"🎬",t:"Σειρές & ταινίες",d:"Οι πλατφόρμες streaming αναλύουν τι βλέπεις και για πόσο, ώστε να σε κρατούν να βλέπεις το επόμενο επεισόδιο."},
+ {i:"🌦️",t:"Καιρός",d:"Θερμοκρασία, βροχή, άνεμος: εκατομμύρια μετρήσεις κάθε μέρα που μας λένε αν θα χρειαστούμε ομπρέλα αύριο."}
+];
+document.getElementById('traces').innerHTML=traces.map((x,k)=>`<button class="trace" data-k="${k}"><span class="ico">${x.i}</span><b>${x.t}</b><span class="hint">Πάτησε για να δεις →</span><span class="more">${x.d}</span></button>`).join('');
+document.querySelectorAll('.trace').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+
+const pioneers=[
+ {y:"1786",n:"William Playfair",d:"Ο Σκωτσέζος μηχανικός και οικονομολόγος εφηύρε το <b>ραβδόγραμμα</b> και αργότερα το <b>διάγραμμα πίτας</b>. Ήθελε να δείξει το εμπόριο και την οικονομία με μια ματιά αντί για σελίδες με αριθμούς."},
+ {y:"1854",n:"John Snow",d:"Σε μια επιδημία χολέρας στο Λονδίνο, ο γιατρός John Snow σημείωσε σε <b>χάρτη</b> πού ζούσαν οι ασθενείς. Τα σημάδια μαζεύονταν γύρω από μια αντλία νερού, κι έτσι φάνηκε από πού ερχόταν η αρρώστια."},
+ {y:"1858",n:"Florence Nightingale",d:"Η νοσηλεύτρια Florence Nightingale σχεδίασε διαγράμματα («ρόδο») που έδειχναν ότι οι περισσότεροι στρατιώτες πέθαιναν από κακή υγιεινή κι όχι από τραύματα. Τα γραφήματά της βοήθησαν να <b>βελτιωθεί η υγειονομική περίθαλψη</b>."}
+];
+const tl=document.getElementById('tl'),tlBody=document.getElementById('tlBody');
+tl.innerHTML=pioneers.map((p,k)=>`<button data-k="${k}"><span class="dot">${p.y}</span><span class="nm">${p.n}</span></button>`).join('');
+function showP(k){tl.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==k));const p=pioneers[k];tlBody.innerHTML=`<h3>${p.n} · ${p.y}</h3><p>${p.d}</p>`}
+tl.querySelectorAll('button').forEach(b=>b.onclick=()=>showP(+b.dataset.k));showP(0);
+
+const cmp=[
+ {tag:"Στόχος",cool:"Να εντυπωσιάσει με μια ματιά",human:"Να βοηθήσει να καταλάβουμε σε βάθος"},
+ {tag:"Μορφή",cool:"Έτοιμα γραφήματα για όλα",human:"Σχέδιο φτιαγμένο για τα συγκεκριμένα δεδομένα· πρώτα σκίτσο"},
+ {tag:"Δεδομένα",cool:"Απρόσωποι αριθμοί, «τέλειοι»",human:"Άνθρωποι, συνήθειες, ιστορίες, με τις ατέλειές τους"},
+ {tag:"Αποτέλεσμα",cool:"Η συζήτηση τελειώνει",human:"Η συζήτηση ξεκινά"}
+];
+const cmpEl=document.getElementById('cmp');
+function showCmp(k){cmpEl.className='grid g4 cmp '+k;cmpEl.innerHTML=cmp.map(c=>`<div class="card"><div class="tag">${c.tag}</div><div class="val">${c[k]}</div></div>`).join('');
+ document.querySelectorAll('#cmpSwitch button').forEach(b=>b.classList.toggle('on',b.dataset.k==k))}
+document.querySelectorAll('#cmpSwitch button').forEach(b=>b.onclick=()=>showCmp(b.dataset.k));showCmp('cool');
+
+const prs=[
+ {t:"Τα δεδομένα είναι ανθρώπινα",d:"Πίσω από κάθε αριθμό υπάρχουν άνθρωποι, γνώσεις και συμπεριφορές. Το data humanism βλέπει τα δεδομένα ως κάτι ζωντανό, όχι ψυχρό."},
+ {t:"Ένα μέγεθος δεν ταιριάζει σε όλους",d:"Τα έτοιμα γραφήματα δεν δουλεύουν για κάθε σύνολο δεδομένων. Τα σύνθετα δεδομένα συχνά χρειάζονται προσαρμοσμένες, μοναδικές οπτικοποιήσεις."},
+ {t:"Σκίτσο πρώτα",d:"Ζωγραφίζοντας με το χέρι καταλαβαίνεις τα δεδομένα πριν πιάσεις ψηφιακά εργαλεία. Έμπνευση δίνουν και παλιές οπτικές γλώσσες, όπως η μουσική σημειογραφία και η γεωμετρική τέχνη, με απλά σχήματα και σύμβολα."},
+ {t:"Οπτικές αφηγήσεις",d:"Οι καλές οπτικοποιήσεις λένε ιστορίες: συνδυάζουν διαφορετικές πηγές δεδομένων και μας δείχνουν συνδέσεις και βαθύτερα νοήματα."},
+ {t:"Αγκάλιασε τις ατέλειες",d:"Τα δεδομένα τα συλλέγουν άνθρωποι, άρα μπορεί να έχουν λάθη. Όπως οι άνθρωποι, δεν είναι τέλεια, κι αυτό τα κάνει πιο οικεία. Ακρίβεια και ανθρώπινη σύνδεση μπορούν να συνυπάρχουν."}
+];
+document.getElementById('prs').innerHTML=prs.map((p,k)=>`<div class="card pr"><span class="plus">+</span><div class="num">0${k+1}</div><h3>${p.t}</h3><div class="body">${p.d}</div></div>`).join('');
+document.querySelectorAll('.pr').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+const quiz=[
+ {q:"Ποιος έφτιαξε τα πρώτα ραβδογράμματα και διαγράμματα πίτας;",o:["John Snow","William Playfair","Florence Nightingale"],a:1,f:"Ο William Playfair, στα τέλη του 18ου αιώνα."},
+ {q:"Τι επιδιώκει το data humanism;",o:["Να εντυπωσιάζουν τα γραφήματα","Να κάνει τα δεδομένα κατανοητά και με νόημα για τους ανθρώπους","Να κρύβει τις ατέλειες των δεδομένων"],a:1,f:"Τα δεδομένα συνδέονται με την πραγματική ζωή."},
+ {q:"Τι είναι ένα data portrait;",o:["Μια selfie φτιαγμένη από δεδομένα","Μια φωτογραφία με φίλτρα","Ένας πίνακας Excel"],a:0,f:"Μια προσωπική ιστορία ζωγραφισμένη με σχήματα και χρώματα."},
+ {q:"Τι κάνουμε με τις ατέλειες στα δεδομένα μας;",o:["Τις σβήνουμε","Τις αγκαλιάζουμε","Ξεκινάμε από την αρχή"],a:1,f:"Οι ατέλειες κάνουν τα δεδομένα πιο ανθρώπινα."}
+];
+const qb=document.getElementById('quizBox');
+qb.innerHTML=quiz.map((q,k)=>`<div class="q"><b>${k+1}. ${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${k}" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${k}"></div></div>`).join('');
+qb.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=quiz[b.dataset.q],ok=+b.dataset.j===q.a;
+ b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
+ document.getElementById('fb'+b.dataset.q).textContent=(ok?'✓ Σωστά! ':'✗ Όχι ακριβώς. ')+q.f;});
+
+/* ---------------- portrait ---------------- */
+const C={europe:"#e63946",africa:"#4b3fc4",asia:"#9a9a9a",namerica:"#f2c12e",samerica:"#f07a2a",oceania:"#3bb38a"};
+const CONT=[["europe","Ευρώπη"],["africa","Αφρική"],["asia","Ασία"],["namerica","Βόρεια Αμερική"],["samerica","Νότια Αμερική"],["oceania","Ωκεανία"]];
+const RED="#d62828",YEL="#f2b62e",BLUE="#3fa7e0",PINK="#f28cc9",TEAL="#5cc8b0",GREEN="#3bb38a";
+
+function rng(seed){let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}}
+const P=(a)=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+
+// semicircle geometry (morning/night)
+const SC={cx:232,cy:232,r:58,ang:60*Math.PI/180};
+function semi(r){const pts=[];for(let i=0;i<=40;i++){const t=SC.ang+Math.PI*i/40;pts.push([SC.cx+r*Math.cos(t),SC.cy+r*Math.sin(t)])}return pts}
+function hyp(glass){return glass==='empty'?[[16,384],[336,290]]:[[16,290],[336,384]]}
+
+function draw(a){
+  const g=[];
+  // friends
+  if(a.friends!=null&&a.friends>0){const n=a.friends,s=Math.min(7,110/n);let L='';for(let i=0;i<n;i++){const y=44+i*s;L+=`<line x1="18" y1="${(y+55).toFixed(1)}" x2="118" y2="${y.toFixed(1)}"/>`}g.push(['friends',`<g stroke="#111" stroke-width="1.6" stroke-linecap="round">${L}</g>`])}
+  // weekend scribble
+  if(a.weekend){const r=rng(7),col=a.weekend==='relax'?'#8f8f8f':TEAL;let d='M 22 280';for(let i=0;i<26;i++){const x=22+i*2.1+r()*4,yT=185+r()*20,yB=262+r()*22;d+=` L ${(x+16).toFixed(1)} ${yT.toFixed(1)} L ${x.toFixed(1)} ${yB.toFixed(1)}`}
+    g.push(['weekend',`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.3" opacity=".85"/>`])}
+  // glass triangle
+  if(a.glass){ if(a.glass==='full') g.push(['glass',`<polygon points="16,290 16,384 336,384" fill="${RED}"/>`]);
+    else{let L='';for(let x=20;x<336;x+=5){const yt=384-(x-16)*94/320;L+=`<line x1="${x}" y1="${(yt+2).toFixed(1)}" x2="${x}" y2="383"/>`}
+      g.push(['glass',`<g stroke="${RED}" stroke-width="1.6">${L}</g><polyline points="16,384 336,290 336,384" fill="none" stroke="${RED}" stroke-width="1.6"/>`])}}
+  // money dashes along hypotenuse
+  if(a.money){const [p0,p1]=hyp(a.glass),col={save:'#111',spend:'#f07a2a',give:YEL}[a.money];const dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;let nx=uy,ny=-ux;if(ny>0){nx=-nx;ny=-ny}
+    let L='';for(let s=10;s<len-8;s+=8){const x=p0[0]+ux*s+nx*5,y=p0[1]+uy*s+ny*5;L+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+nx*9).toFixed(1)}" y2="${(y+ny*9).toFixed(1)}"/>`}
+    g.push(['money',`<g stroke="${col}" stroke-width="2" stroke-linecap="round">${L}</g>`])}
+  // continents
+  if(a.born) g.push(['from',`<rect x="356" y="18" width="11" height="364" fill="${C[a.born]}"/>`]);
+  if(a.live) g.push(['from',`<rect x="342" y="18" width="11" height="364" fill="${C[a.live]}"/>`]);
+  // age
+  if(a.age){const n=Math.min(99,a.age);let D='';for(let i=0;i<n;i++){const y=n==1?200:22+i*356/(n-1);D+=`<circle cx="379" cy="${y.toFixed(1)}" r="2.3"/>`}g.push(['age',`<g fill="#111">${D}</g>`])}
+  // phone triangle + line
+  if(a.phone) g.push(['phone',`<polygon points="300,18 334,18 317,215" fill="${a.phone==='iphone'?YEL:GREEN}"/>`]);
+  if(a.night){const y={top:36,midup:84,middown:132,bottom:178}[a.night],hw=17*(215-y)/197;g.push(['night',`<line x1="${(317-hw-5).toFixed(1)}" y1="${y}" x2="${(317+hw+5).toFixed(1)}" y2="${y}" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>`])}
+  // pen / pencil zigzag
+  if(a.tool){const col=a.tool==='pen'?'#111':'#9a9a9a',w=a.tool==='pen'?2.4:1.8;let pts=[];for(let i=0;i<9;i++){pts.push([244+i*6,i%2?165:26])}
+    g.push(['tool',`<polyline points="${P(pts)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`])}
+  // shower
+  if(a.shower) g.push(['shower',a.shower==='yes'?`<circle cx="166" cy="212" r="40" fill="${BLUE}"/>`:`<polygon points="132,176 204,200 146,252" fill="${PINK}"/>`]);
+  // morning / night
+  if(a.chrono){let s='';if(a.chrono==='night')s=`<polygon points="${P(semi(SC.r))}" fill="#111"/>`;
+    else if(a.chrono==='morning')s=`<polygon points="${P(semi(SC.r))}" fill="${YEL}"/>`;
+    else s=`<polygon points="${P(semi(SC.r))}" fill="#111"/><polygon points="${P(semi(34))}" fill="${YEL}"/>`;g.push(['chrono',s])}
+  // sleep / wake ticks
+  if(a.bed!=null&&a.wake!=null){const d=[Math.cos(SC.ang),Math.sin(SC.ang)],nn=[d[1],-d[0]];const p1=[SC.cx-SC.r*d[0],SC.cy-SC.r*d[1]];
+    const B=a.bed,Y=a.wake,tot=B+Y,s=Math.min(7,(2*SC.r-4)/(tot+1));let L='';
+    for(let i=0;i<tot;i++){const t=s*(i+1),x=p1[0]+d[0]*t,y=p1[1]+d[1]*t;L+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+nn[0]*16).toFixed(1)}" y2="${(y+nn[1]*16).toFixed(1)}" stroke="${i<B?'#111':YEL}"/>`}
+    // flat edge line
+    const p2=[SC.cx+SC.r*d[0],SC.cy+SC.r*d[1]];
+    g.push(['day',`<g stroke-width="2" stroke-linecap="round"><line x1="${p1[0].toFixed(1)}" y1="${p1[1].toFixed(1)}" x2="${p2[0].toFixed(1)}" y2="${p2[1].toFixed(1)}" stroke="#111"/>${L}</g>`])}
+  // extro / intro crescent
+  if(a.social){const ext=a.social==='extro',col=ext?RED:BLUE,off=ext?-12:12,id='m'+Math.floor(Math.random()*1e6);
+    g.push(['social',`<mask id="${id}"><rect x="0" y="0" width="400" height="400" fill="#fff"/><circle cx="94" cy="${236+off}" r="27" fill="#000"/></mask><circle cx="94" cy="236" r="30" fill="${col}" mask="url(#${id})"/>`])}
+  // dog / cat
+  if(a.pet){const cat=`<path d="M 120 262 C 134 256 136 272 126 280 C 117 287 122 298 134 296" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round"/>`,
+    dog=`<circle cx="140" cy="268" r="4.5" fill="#111"/><path d="M 140 276 q 4 6 -2 12" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>`;
+    g.push(['pet',{cat,dog,both:cat+dog,none:`<line x1="114" y1="280" x2="146" y2="280" stroke="#111" stroke-width="5" stroke-linecap="round"/>`}[a.pet]])}
+  // pets count
+  if(a.pets){let D='';for(let i=0;i<Math.min(30,a.pets);i++){const row=Math.floor(i/10),col=i%10;D+=`<circle cx="${118+col*7}" cy="${306+row*7}" r="2.4"/>`}g.push(['pets',`<g fill="${RED}">${D}</g>`])}
+  return g;
+}
+
+function svgMarkup(a,highlight){
+  const parts=draw(a).map(([k,m])=>`<g class="${k===highlight?'pop':''}" style="transform-origin:200px 200px">${m}</g>`).join('');
+  return `<defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2" result="n"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+  <rect width="400" height="400" fill="#fff"/>
+  <rect x="14" y="14" width="380" height="380" fill="#fbf1d3"/>
+  <g filter="url(#rough)"><rect x="10" y="10" width="380" height="380" fill="#fff" stroke="#111" stroke-width="2.2"/>${parts}</g>
+  <rect width="400" height="400" fill="#000" filter="url(#grain)" opacity=".5" pointer-events="none"/>`;
+}
+
+/* ---------------- questions ---------------- */
+// mini icons for options
+const I={
+ dots:`<svg width="40" height="40" viewBox="0 0 40 40"><g fill="#111">${[6,12,18,24,30,36].map(y=>`<circle cx="30" cy="${y}" r="2"/>`).join('')}</g></svg>`,
+ cont:k=>`<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="${C[k]}"/></svg>`,
+ full:`<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="4,18 4,34 36,34" fill="${RED}"/></svg>`,
+ empty:`<svg width="40" height="40" viewBox="0 0 40 40"><g stroke="${RED}" stroke-width="1.5">${[8,13,18,23,28,33].map(x=>`<line x1="${x}" y1="${34-(x-4)*16/32}" x2="${x}" y2="34"/>`).join('')}</g><polyline points="4,34 36,18 36,34" fill="none" stroke="${RED}" stroke-width="1.5"/></svg>`,
+ night:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M 26 6 A 14 14 0 0 0 26 34 Z" fill="#111"/></svg>`,
+ morning:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M 26 6 A 14 14 0 0 0 26 34 Z" fill="${YEL}"/></svg>`,
+ both:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M 26 6 A 14 14 0 0 0 26 34 Z" fill="#111"/><path d="M 26 13 A 7 7 0 0 0 26 27 Z" fill="${YEL}"/></svg>`,
+ ticks:`<svg width="40" height="40" viewBox="0 0 40 40"><g stroke-width="2"><line x1="8" y1="8" x2="8" y2="32" stroke="#111"/>${[12,16,20,24].map(y=>`<line x1="8" y1="${y}" x2="20" y2="${y}" stroke="#111"/>`).join('')}${[28,32].map(y=>`<line x1="8" y1="${y}" x2="20" y2="${y}" stroke="${YEL}"/>`).join('')}</g></svg>`,
+ yes:`<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="${BLUE}"/></svg>`,
+ no:`<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="7,8 34,17 12,34" fill="${PINK}"/></svg>`,
+ cat:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M 14 8 C 26 4 28 16 20 22 C 13 27 17 34 27 33" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+ dog:`<svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="14" r="4" fill="#111"/><path d="M 20 22 q 4 6 -2 11" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>`,
+ dogcat:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M 8 8 C 20 4 22 16 14 22 C 7 27 11 34 21 33" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round"/><circle cx="29" cy="12" r="3.5" fill="#111"/><path d="M 29 19 q 3 5 -2 9" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ nopet:`<svg width="40" height="40" viewBox="0 0 40 40"><line x1="6" y1="20" x2="34" y2="20" stroke="#111" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+ petdots:`<svg width="40" height="40" viewBox="0 0 40 40"><g fill="${RED}"><circle cx="10" cy="20" r="2.5"/><circle cx="17" cy="20" r="2.5"/><circle cx="24" cy="20" r="2.5"/><circle cx="31" cy="20" r="2.5"/></g></svg>`,
+ iphone:`<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="13,4 27,4 20,36" fill="${YEL}"/></svg>`,
+ android:`<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="13,4 27,4 20,36" fill="${GREEN}"/></svg>`,
+ pline:y=>`<svg width="40" height="40" viewBox="0 0 40 40"><polygon points="13,4 27,4 20,36" fill="#ddd"/><line x1="9" y1="${y}" x2="31" y2="${y}" stroke="#111" stroke-width="3"/></svg>`,
+ pen:`<svg width="40" height="40" viewBox="0 0 40 40"><polyline points="8,34 13,6 18,34 23,6 28,34 33,6" fill="none" stroke="#111" stroke-width="2.4"/></svg>`,
+ pencil:`<svg width="40" height="40" viewBox="0 0 40 40"><polyline points="8,34 13,6 18,34 23,6 28,34 33,6" fill="none" stroke="#9a9a9a" stroke-width="1.8"/></svg>`,
+ extro:`<svg width="40" height="40" viewBox="0 0 40 40"><mask id="ie"><rect width="40" height="40" fill="#fff"/><circle cx="20" cy="12" r="13" fill="#000"/></mask><circle cx="20" cy="20" r="14" fill="${RED}" mask="url(#ie)"/></svg>`,
+ intro:`<svg width="40" height="40" viewBox="0 0 40 40"><mask id="ii"><rect width="40" height="40" fill="#fff"/><circle cx="20" cy="28" r="13" fill="#000"/></mask><circle cx="20" cy="20" r="14" fill="${BLUE}" mask="url(#ii)"/></svg>`,
+ relax:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 32 L14 8 L8 34 L20 6 L14 34 L26 8 L20 34 L32 6 L26 32" fill="none" stroke="#8f8f8f" stroke-width="1.3"/></svg>`,
+ adv:`<svg width="40" height="40" viewBox="0 0 40 40"><path d="M4 32 L14 8 L8 34 L20 6 L14 34 L26 8 L20 34 L32 6 L26 32" fill="none" stroke="${TEAL}" stroke-width="1.3"/></svg>`,
+ friends:`<svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#111" stroke-width="1.6">${[0,6,12,18].map(o=>`<line x1="4" y1="${20+o}" x2="34" y2="${6+o}"/>`).join('')}</g></svg>`,
+ dash:c=>`<svg width="40" height="40" viewBox="0 0 40 40"><g stroke="${c}" stroke-width="2" stroke-linecap="round">${[6,12,18,24,30].map(x=>`<line x1="${x}" y1="${16+x/4}" x2="${x}" y2="${24+x/4}"/>`).join('')}</g></svg>`
+};
+const hours=(from,to)=>{const o=[];for(let h=from;h!==to+1;h=(h+1)%24)o.push(h);return o};
+const h12=h=>{const x=h%12;return x===0?12:x};
+const Q=[
+ {k:'age',title:'Πόσο χρονών είσαι;',text:'Στη δεξιά πλευρά του χαρτιού ζωγράφισε τόσες τελείες όσα είναι τα χρόνια σου. Π.χ. 14 τελείες αν είσαι 14.',type:'range',min:1,max:99,def:14,legend:[[I.dots,'1 τελεία = 1 χρόνος']]},
+ {k:'from',title:'Από πού είσαι;',text:'Διάλεξε το χρώμα της ηπείρου όπου γεννήθηκες και τράβα μια κάθετη γραμμή δίπλα στις τελείες. Μετά, το χρώμα της ηπείρου όπου ζεις τώρα, σε μια δεύτερη γραμμή. Μπορεί να είναι το ίδιο χρώμα!',type:'cont',legend:CONT.map(([k,n])=>[I.cont(k),n])},
+ {k:'glass',title:'Το ποτήρι είναι…;',text:'Με κόκκινο μολύβι: αν βλέπεις το ποτήρι μισογεμάτο, ζωγράφισε ένα γεμάτο τρίγωνο που «ανεβαίνει» από κάτω δεξιά προς τα αριστερά. Αν το βλέπεις μισοάδειο, ένα τρίγωνο με κάθετες ρίγες που «κατεβαίνει».',opts:[['full','Μισογεμάτο',I.full],['empty','Μισοάδειο',I.empty]]},
+ {k:'chrono',title:'Πρωινός τύπος ή νυχτοπούλι;',text:'Πάνω από το κόκκινο τρίγωνο ζωγράφισε ένα ημικύκλιο: μαύρο αν είσαι νυχτοπούλι, κίτρινο αν είσαι πρωινός τύπος, και τα δύο αν είσαι λίγο απ’ όλα.',opts:[['night','Νυχτοπούλι',I.night],['morning','Πρωινός τύπος',I.morning],['both','Και τα δύο',I.both]]},
+ {k:'day',title:'Η τυπική σου μέρα',text:'Τι ώρα πας για ύπνο και τι ώρα ξυπνάς μια συνηθισμένη καθημερινή; Στην ίσια πλευρά του ημικυκλίου ζωγράφισε μικρές μαύρες γραμμές για την ώρα του ύπνου και κίτρινες για την ώρα που χτυπάει το ξυπνητήρι.',type:'day',legend:[[I.ticks,'π.χ. 11 μαύρες = ύπνος στις 11 · 7 κίτρινες = ξύπνημα στις 7']]},
+ {k:'shower',title:'Τραγουδάς στο μπάνιο;',text:'Πες την αλήθεια! Ζωγράφισε ένα σχήμα ανάλογα με την απάντησή σου.',opts:[['yes','Ναι, τραγουδάω!',I.yes],['no','Έλα τώρα, ποιος το κάνει αυτό;',I.no]]},
+ {k:'pet',title:'Σκύλος ή γάτα;',text:'Είσαι άνθρωπος των γάτων ή των σκύλων; Κανένα από τα δύο; Με μαύρο μαρκαδόρο διάλεξε ένα σχήμα.',opts:[['cat','Νιάου!',I.cat],['dog','Γαβ!',I.dog],['both','Λατρεύω και τα δύο',I.dogcat],['none','Καλύτερα ένα χρυσόψαρο',I.nopet]]},
+ {k:'pets',title:'Πόσα κατοικίδια;',text:'Πόσα κατοικίδια είχες συνολικά στη ζωή σου; Ζωγράφισε μια κόκκινη τελεία για το καθένα (μετράνε και τα ψαράκια!) δίπλα στο προηγούμενο σχήμα.',type:'range',min:0,max:30,def:0,legend:[[I.petdots,'1 τελεία = 1 κατοικίδιο']]},
+ {k:'phone',title:'iPhone ή Android;',text:'Ζωγράφισε ένα λεπτό κίτρινο τρίγωνο αν έχεις iPhone, πράσινο αν έχεις Android.',opts:[['iphone','iPhone',I.iphone],['android','Android',I.android]]},
+ {k:'night',title:'Πού κρατάς το κινητό τη νύχτα;',text:'Πού είναι το κινητό σου όταν κοιμάσαι; Τράβα μια μαύρη γραμμή πάνω στο τρίγωνο, πιο ψηλά ή πιο χαμηλά ανάλογα με το πού το αφήνεις.',opts:[['top','Στο κρεβάτι μαζί μου, φυσικά',I.pline(8)],['midup','Σε απόσταση χεριού',I.pline(15)],['middown','Στο ίδιο δωμάτιο, αλλά μακριά',I.pline(22)],['bottom','Σε άλλο δωμάτιο',I.pline(29)]]},
+ {k:'tool',title:'Μολύβι ή στυλό;',text:'Τι προτιμάς; Ζωγράφισε μια ζιγκ-ζαγκ γραμμή με το αγαπημένο σου εργαλείο (μαύρο στυλό ή απλό μολύβι).',opts:[['pen','Στυλό',I.pen],['pencil','Μολύβι',I.pencil]]},
+ {k:'social',title:'Εξωστρεφής ή εσωστρεφής;',text:'Αν μπορούσες να διαλέξεις μόνο ένα, τι είσαι; Ζωγράφισε ένα κόκκινο μισοφέγγαρο που κοιτάει πάνω αν είσαι εξωστρεφής, ή ένα μπλε που κοιτάει κάτω αν είσαι εσωστρεφής.',opts:[['extro','Εξωστρεφής',I.extro],['intro','Εσωστρεφής',I.intro]]},
+ {k:'weekend',title:'Πώς περνάς τα Σαββατοκύριακα;',text:'Πώς είναι το ιδανικό σου Σαββατοκύριακο; Προτιμάς να χαλαρώνεις στο σπίτι ή να ζεις περιπέτειες; Κάνε μια μουτζούρα με το ανάλογο χρώμα.',opts:[['relax','Χαλάρωση',I.relax],['adv','Περιπέτεια',I.adv]]},
+ {k:'friends',title:'Φίλοι',text:'Αν μπορούσες να πάρεις μαζί σου διακοπές τους πιο κοντινούς σου φίλους, πόσους θα έπαιρνες; Τράβα τόσες γραμμές στην αριστερή πλευρά της σελίδας.',type:'range',min:0,max:25,def:3,legend:[[I.friends,'1 γραμμή = 1 φίλος']]},
+ {k:'money',title:'…και χρήματα',text:'Αν έβρισκες 100€ στον δρόμο, θα τα αποταμίευες, θα τα ξόδευες ή θα τα χάριζες; Ζωγράφισε μια σειρά από παυλίτσες με το ανάλογο χρώμα, κατά μήκος του κόκκινου τριγώνου στο κάτω μέρος.',opts:[['save','Τα αποταμιεύω',I.dash('#111')],['spend','Τα ξοδεύω',I.dash('#f07a2a')],['give','Τα χαρίζω',I.dash(YEL)]]}
+];
+
+let ans={},cur=0,lastKey=null;
+const $=id=>document.getElementById(id);
+function render(){ $('portrait').innerHTML=svgMarkup(ans,lastKey); lastKey=null; legendOut(); }
+function isDone(q){ if(q.k==='from')return ans.born&&ans.live; if(q.k==='day')return ans.bed!=null&&ans.wake!=null; return ans[q.k]!=null }
+function showQ(){
+  const q=Q[cur]; $('qnum').textContent=`Ερώτηση ${cur+1} από ${Q.length}`; $('qtitle').textContent=q.title; $('qtext').textContent=q.text;
+  $('prog').style.width=(Q.filter(isDone).length/Q.length*100)+'%';
+  let h='';
+  if(q.opts){ h=`<div class="opts2">${q.opts.map(([v,l,ic])=>`<button class="opt ${ans[q.k]===v?'on':''}" data-v="${v}">${ic}<span>${l}</span></button>`).join('')}</div>`; }
+  else if(q.type==='range'){ const v=ans[q.k]!=null?ans[q.k]:q.def;
+    h=`<div class="field"><div class="rangeRow"><input type="range" id="rng" min="${q.min}" max="${q.max}" value="${v}"><output id="rngOut">${v}</output></div></div>
+       <div class="opts2">${q.legend.map(([ic,l])=>`<div class="opt" style="cursor:default">${ic}<span>${l}</span></div>`).join('')}</div>`; }
+  else if(q.type==='cont'){ const sel=(id,val)=>`<select id="${id}"><option value="">— διάλεξε —</option>${CONT.map(([k,n])=>`<option value="${k}" ${val===k?'selected':''}>${n}</option>`).join('')}</select>`;
+    h=`<div class="field"><label>Ήπειρος όπου γεννήθηκα</label>${sel('born',ans.born)}</div><div class="field"><label>Ήπειρος όπου ζω τώρα</label>${sel('live',ans.live)}</div>
+      <div class="opts2" style="grid-template-columns:repeat(3,1fr)">${q.legend.map(([ic,l])=>`<div class="opt" style="cursor:default;padding:6px 10px">${ic}<span>${l}</span></div>`).join('')}</div>`; }
+  else if(q.type==='day'){ const bedOpts=hours(19,4),wakeOpts=hours(4,12);
+    const opt=(arr,val,suf)=>arr.map(h=>`<option value="${h}" ${val===h?'selected':''}>${String(h).padStart(2,'0')}:00 → ${h12(h)} ${suf}</option>`).join('');
+    h=`<div class="field"><label>Πάω για ύπνο στις…</label><select id="bed"><option value="">— διάλεξε —</option>${opt(bedOpts,ans.bedH,'μαύρες γραμμές')}</select></div>
+       <div class="field"><label>Ξυπνάω στις…</label><select id="wake"><option value="">— διάλεξε —</option>${opt(wakeOpts,ans.wakeH,'κίτρινες γραμμές')}</select></div>
+       <div class="opts2">${q.legend.map(([ic,l])=>`<div class="opt" style="cursor:default">${ic}<span>${l}</span></div>`).join('')}</div>`; }
+  $('qinput').innerHTML=h;
+  // wire
+  $('qinput').querySelectorAll('.opt[data-v]').forEach(b=>b.onclick=()=>{ans[q.k]=b.dataset.v;lastKey=q.k;render();showQ()});
+  const r=$('rng'); if(r){ const set=()=>{ans[q.k]=+r.value;$('rngOut').textContent=r.value;lastKey=q.k;render();$('prog').style.width=(Q.filter(isDone).length/Q.length*100)+'%';chips()}; r.oninput=set; if(ans[q.k]==null){} }
+  ['born','live'].forEach(id=>{const s=$(id);if(s)s.onchange=()=>{ans[id]=s.value||null;lastKey='from';render();showQ()}});
+  const b=$('bed'),w=$('wake');
+  if(b)b.onchange=()=>{ans.bedH=b.value===''?null:+b.value;ans.bed=ans.bedH==null?null:h12(ans.bedH);lastKey='day';render();showQ()};
+  if(w)w.onchange=()=>{ans.wakeH=w.value===''?null:+w.value;ans.wake=ans.wakeH==null?null:h12(ans.wakeH);lastKey='day';render();showQ()};
+  $('prevBtn').disabled=cur===0; $('nextBtn').textContent=cur===Q.length-1?'Τέλος ✓':'Επόμενη →';
+  chips();
+}
+function chips(){ $('chips').innerHTML=Q.map((q,i)=>`<button class="${isDone(q)?'done':''} ${i===cur?'cur':''}" data-i="${i}" title="${q.title}">${i+1}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;showQ()}); }
+$('prevBtn').onclick=()=>{if(cur>0){cur--;showQ()}};
+$('nextBtn').onclick=()=>{ const q=Q[cur]; if(q.type==='range'&&ans[q.k]==null){ans[q.k]=q.def;lastKey=q.k;render();}
+  if(cur<Q.length-1){cur++;showQ()} else { showQ(); $('portrait').scrollIntoView({behavior:'smooth',block:'center'}); } };
+
+function legendOut(){
+  const L=[];const nm=k=>CONT.find(c=>c[0]===k)[1];
+  if(ans.age)L.push(`${ans.age} τελείες = ${ans.age} χρονών`);
+  if(ans.born)L.push(`γεννήθηκα: ${nm(ans.born)}`); if(ans.live)L.push(`ζω: ${nm(ans.live)}`);
+  Q.forEach(q=>{ if(q.opts&&ans[q.k]){const o=q.opts.find(x=>x[0]===ans[q.k]);L.push(o[1])} });
+  if(ans.bed!=null&&ans.wake!=null)L.push(`ύπνος ${String(ans.bedH).padStart(2,'0')}:00 · ξύπνημα ${String(ans.wakeH).padStart(2,'0')}:00`);
+  if(ans.pets!=null)L.push(`${ans.pets} κατοικίδια`); if(ans.friends!=null)L.push(`${ans.friends} φίλοι`);
+  $('legendOut').innerHTML=L.length?'<b>Το υπόμνημά σου:</b><br>'+L.map(x=>`<span>${x}</span>`).join(''):'Απάντησε στις ερωτήσεις και δες το πορτρέτο σου να σχηματίζεται.';
+}
+function randomAns(){const r=Math.random,pick=a=>a[Math.floor(r()*a.length)];const bedH=pick(hours(21,1)),wakeH=pick(hours(6,9));
+  return {age:10+Math.floor(r()*50),born:pick(CONT)[0],live:pick(CONT)[0],glass:pick(['full','empty']),chrono:pick(['night','morning','both']),bedH,wakeH,bed:h12(bedH),wake:h12(wakeH),
+   shower:pick(['yes','no']),pet:pick(['cat','dog','both','none']),pets:Math.floor(r()*8),phone:pick(['iphone','android']),night:pick(['top','midup','middown','bottom']),
+   tool:pick(['pen','pencil']),social:pick(['extro','intro']),weekend:pick(['relax','adv']),friends:1+Math.floor(r()*10),money:pick(['save','spend','give'])}}
+$('randBtn').onclick=()=>{ans=randomAns();render();showQ()};
+$('resetBtn').onclick=()=>{ans={};cur=0;render();showQ()};
+
+function svgString(){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">${svgMarkup(ans)}</svg>`}
+function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('dlSvg').onclick=()=>{const u=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml'}));dl(u,'data-portrait.svg');setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('dlPng').onclick=()=>{const img=new Image();const u=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml'}));
+  img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1200);x.drawImage(img,0,0,1200,1200);URL.revokeObjectURL(u);
+    try{dl(c.toDataURL('image/png'),'data-portrait.png')}catch(e){$('dlSvg').click()}};img.src=u};
+
+/* hero example */
+$('heroPortrait').innerHTML=svgMarkup({age:30,born:'europe',live:'namerica',glass:'full',chrono:'night',bedH:0,wakeH:7,bed:12,wake:7,shower:'yes',pet:'cat',pets:3,phone:'iphone',night:'midup',tool:'pen',social:'extro',weekend:'relax',friends:8,money:'spend'});
+
+/* ---------------- printable sheet ---------------- */
+$('sheetGrid').innerHTML=Q.map((q,i)=>{
+  const lg=(q.opts?q.opts.map(([v,l,ic])=>[ic,l]):q.legend).map(([ic,l])=>`<div>${ic.replace(/width="40" height="40"/,'width="26" height="26"').replace(/width="22" height="22"/,'width="16" height="16"')}<span>${l}</span></div>`).join('');
+  return `<div class="card"><span class="n">${i+1}</span><h4>${q.title}</h4><p>${q.text}</p><div class="lg">${lg}</div></div>`}).join('');
+
+/* ---------------- reflection ---------------- */
+const refl=[
+ ['Τα δεδομένα στην καθημερινότητα','Πώς πιστεύεις ότι χρησιμοποιούνται τα δεδομένα στην καθημερινή σου ζωή;'],
+ ['Άλλοι τρόποι','Μπορείς να σκεφτείς άλλους τρόπους να οπτικοποιήσεις δεδομένα;'],
+ ['Η εμπειρία','Πώς ένιωσες φτιάχνοντας το πορτρέτο σου; Άλλαξε ο τρόπος που βλέπεις τα δεδομένα σου;'],
+ ['Τι έμαθες','Τι έμαθες για το data humanism;'],
+ ['Δεδομένα & ιδιωτικότητα','Πώς νιώθεις για την ιδιωτικότητα των δεδομένων σου;'],
+ ['Προστασία','Τι βήματα μπορείς να κάνεις για να προστατέψεις τα δεδομένα σου;']
+];
+$('reflGrid').innerHTML=refl.map(([t,q],i)=>`<div class="card"><h3>${t}</h3><p style="font-size:15px;margin:0">${q}</p><textarea id="r${i}" placeholder="Γράψε τη σκέψη σου…"></textarea></div>`).join('');
+$('copyRefl').onclick=()=>{const txt=refl.map(([t,q],i)=>`${q}\n${$('r'+i).value||'—'}`).join('\n\n');navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('copyRefl').textContent='✓ Αντιγράφηκε!';setTimeout(()=>$('copyRefl').textContent='📋 Αντιγραφή απαντήσεων',1800)})};
+
+/* nav highlight */
+const links=[...document.querySelectorAll('nav a')];
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(s=>obs.observe(s));
+
+render();showQ();
+</script>
+</body>
+</html>
