@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Humanism – Το δικό σου πορτρέτο δεδομένων</title>
+<title>Data Portrait – Φτιάξε το πορτρέτο σου</title>
+<meta name="claude:search" content="Interactive data portrait builder in Greek inspired by data humanism. Students answer 15 questions about their daily life and each answer draws a shape, line or colour on a hand-drawn style portrait, like a data selfie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,700;1,7..72,500&display=swap" rel="stylesheet">
 <style>
@@ -163,83 +164,9 @@ footer a{color:var(--ink)}
 </style>
 </head>
 <body>
-
-<nav><div class="wrap">
-  <span class="brand">Data Humanism</span>
-  <a href="#intro">Αρχή</a>
-  <a href="#data">Δεδομένα</a>
-  <a href="#history">Ιστορία</a>
-  <a href="#lupi">Giorgia Lupi</a>
-  <a href="#principles">Αρχές</a>
-  <a href="#quiz">Κουίζ</a>
-  <a href="#activity">Το πορτρέτο σου</a>
-  <a href="#sheet">Οι ερωτήσεις</a>
-  <a href="#reflect">Αναστοχασμός</a>
-</div></nav>
-
-<!-- HERO -->
-<header id="intro" class="wrap hero">
-  <div>
-    <div class="kicker">με τη Giorgia Lupi</div>
-    <h1>Data <em>Humanism</em></h1>
-    <p class="lead">Τα δεδομένα δεν είναι μόνο αριθμοί σε πίνακες. Είναι ίχνη από τις συνήθειες, τις επιλογές και τις ιστορίες μας. Το <b>data humanism</b> είναι ένας τρόπος να τα βλέπουμε πιο ανθρώπινα: να τα κάνουμε κατανοητά, προσωπικά και γεμάτα νόημα.</p>
-    <div class="btn-row">
-      <a class="btn" href="#data">Ξεκινάμε ↓</a>
-      <a class="btn ghost" href="#activity">Πήγαινε στη δραστηριότητα</a>
-    </div>
-  </div>
-  <div class="paper" style="background:#fff;border-radius:6px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35);padding:10px;transform:rotate(2deg)">
-    <svg id="heroPortrait" viewBox="0 0 400 400"></svg>
-  </div>
-</header>
-
-<!-- WHAT IS DATA -->
-<section id="data"><div class="wrap">
-  <div class="kicker">1 · Τι είναι τα δεδομένα;</div>
-  <h2>Παράγεις δεδομένα κάθε μέρα</h2>
-  <p class="lead">Δεδομένα είναι οι πληροφορίες που συλλέγουμε, συνήθως ως αριθμούς: από τον καιρό μέχρι τα βήματα που κάνεις. Μας βοηθούν να καταλάβουμε τον κόσμο, αλλά και οι εταιρείες τα χρησιμοποιούν για να μας προτείνουν τι να αγοράσουμε ή να δούμε. <b>Πάτησε σε κάθε κάρτα.</b></p>
-  <div class="grid g4" id="traces"></div>
-</div></section>
-
-<!-- HISTORY -->
-<section id="history"><div class="wrap">
-  <div class="kicker">2 · Η οπτικοποίηση δεδομένων</div>
-  <h2>Από τους αριθμούς στις εικόνες</h2>
-  <p class="lead">Η οπτικοποίηση μετατρέπει τους αριθμούς σε εικόνες, για να δούμε μοτίβα και τάσεις. Γνώρισε τρεις πρωτοπόρους:</p>
-  <div class="tl" id="tl"></div>
-  <div class="card tl-body" id="tlBody"></div>
-</div></section>
-
-<!-- LUPI -->
-<section id="lupi"><div class="wrap">
-  <div class="kicker">3 · Η ματιά της Giorgia Lupi</div>
-  <h2>Λιγότερο «εντυπωσιακό», περισσότερο ανθρώπινο</h2>
-  <p class="lead">Η Giorgia Lupi είναι σχεδιάστρια πληροφορίας (συνίδρυσε το στούντιο Accurat). Θέλει να συνδέσει τα δεδομένα με την πραγματική ζωή. Πολλά infographics μοιάζουν «cool», αλλά είναι δυσνόητα ή απλοποιούν υπερβολικά σύνθετα θέματα. Σύγκρινε τις δύο προσεγγίσεις:</p>
-  <div class="switch" id="cmpSwitch">
-    <button data-k="cool" class="on">«Cool» infographic</button>
-    <button data-k="human">Data humanism</button>
-  </div>
-  <div class="grid g4 cmp" id="cmp"></div>
-</div></section>
-
-<!-- PRINCIPLES -->
-<section id="principles"><div class="wrap">
-  <div class="kicker">4 · Οι βασικές ιδέες</div>
-  <h2>Πέντε αρχές του data humanism</h2>
-  <p class="lead">Πάτησε σε κάθε αρχή για να την ανοίξεις.</p>
-  <div class="grid g3" id="prs"></div>
-</div></section>
-
-<!-- QUIZ -->
-<section id="quiz"><div class="wrap">
-  <div class="kicker">5 · Γρήγορος έλεγχος</div>
-  <h2>Το κατάλαβες;</h2>
-  <div class="card quiz" id="quizBox"></div>
-</div></section>
-
 <!-- ACTIVITY -->
-<section id="activity"><div class="wrap">
-  <div class="kicker">6 · Η δραστηριότητά μας</div>
+<section id="activity" style="border:0;padding-top:50px"><div class="wrap">
+  <div class="kicker">Data Humanism · με τη Giorgia Lupi</div>
   <h2>Φτιάξε το δικό σου πορτρέτο δεδομένων</h2>
   <p class="lead">Ένα <b>data portrait</b> είναι σαν μια selfie φτιαγμένη από δεδομένα. Απάντησε σε 15 ερωτήσεις για τη ζωή σου· κάθε απάντηση γίνεται ένα σχήμα, μια γραμμή ή ένα χρώμα. Δεν υπάρχει σωστό ή λάθος, και οι ατέλειες είναι ευπρόσδεκτες!</p>
   <div class="builder">
@@ -268,97 +195,8 @@ footer a{color:var(--ink)}
   </div>
 </div></section>
 
-<!-- QUESTION SHEET -->
-<section id="sheet"><div class="wrap">
-  <div class="kicker noprint">7 · Φύλλο εργασίας</div>
-  <h2>Οι ερωτήσεις που θέτουμε</h2>
-  <p class="lead">Όλες οι ερωτήσεις μαζί με τον «κώδικα» σχεδίασης. Μπορείς να το τυπώσεις και να ζωγραφίσετε στο χαρτί με μαρκαδόρους και ξυλομπογιές.</p>
-  <button class="btn noprint" onclick="window.print()">🖨 Εκτύπωση φύλλου</button>
-  <div class="sheet" id="sheetGrid"></div>
-</div></section>
-
-<!-- REFLECTION -->
-<section id="reflect"><div class="wrap">
-  <div class="kicker">8 · Μοιραζόμαστε & αναστοχαζόμαστε</div>
-  <h2>Τι σου έμαθε το πορτρέτο σου;</h2>
-  <div class="grid g3" style="margin-bottom:26px">
-    <div class="card"><h3>👀 Δείξ' το στην τάξη</h3><p style="font-size:15px">Μοιράσου το πορτρέτο σου και εξήγησε τι σημαίνει κάθε κομμάτι.</p></div>
-    <div class="card"><h3>🔍 Μάντεψε τον άλλον</h3><p style="font-size:15px">Ανταλλάξτε πορτρέτα: μπορείς να «διαβάσεις» το πορτρέτο του διπλανού σου με το υπόμνημα;</p></div>
-    <div class="card"><h3>💬 Συζητήστε</h3><p style="font-size:15px">Τα δεδομένα πρέπει να ανοίγουν κουβέντες, όχι να τις κλείνουν.</p></div>
-  </div>
-  <div class="grid g2 refl" id="reflGrid"></div>
-  <div class="btn-row"><button class="btn ghost" id="copyRefl">📋 Αντιγραφή απαντήσεων</button></div>
-</div></section>
-
-<section style="border:0"><div class="wrap">
-  <blockquote>«Πρέπει να φέρουμε τα δεδομένα στη ζωή, στην ανθρώπινη ζωή.»</blockquote>
-  <p style="margin-top:12px;color:var(--muted)">— Giorgia Lupi, <i>Data Humanism: My Manifesto for a New Data World</i></p>
-  <div class="grid g3" style="margin-top:30px">
-    <div class="card">Το data humanism συνδέει τα δεδομένα με την πραγματική ζωή.</div>
-    <div class="card">Μας βοηθά να βλέπουμε τα δεδομένα ως κάτι ζωντανό και ανθρώπινο.</div>
-    <div class="card">Αγκάλιασε τα δεδομένα σου και πες τη δική σου ιστορία.</div>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  Πηγές: <a href="https://ideas.ted.com/how-to-draw-your-own-selfie-using-your-personal-data/" target="_blank">TED Ideas – How to draw your own selfie using your personal data</a> ·
-  <a href="https://giorgialupi.com/data-humanism-my-manifesto-for-a-new-data-wold" target="_blank">Giorgia Lupi – Data Humanism manifesto</a>
-</div></footer>
 
 <script>
-/* ---------------- intro content ---------------- */
-const traces=[
- {i:"👟",t:"Βήματα",d:"Το κινητό ή το ρολόι μετράει πόσα βήματα κάνεις. Κάθε μέρα γίνεται ένας αριθμός, κι όλες μαζί δείχνουν πόσο κινείσαι."},
- {i:"🛒",t:"Αγορές",d:"Τα ηλεκτρονικά καταστήματα θυμούνται τι αγόρασες και τι αγόρασαν άτομα με παρόμοια γούστα, για να σου προτείνουν τι να βάλεις στο καλάθι."},
- {i:"🎬",t:"Σειρές & ταινίες",d:"Οι πλατφόρμες streaming αναλύουν τι βλέπεις και για πόσο, ώστε να σε κρατούν να βλέπεις το επόμενο επεισόδιο."},
- {i:"🌦️",t:"Καιρός",d:"Θερμοκρασία, βροχή, άνεμος: εκατομμύρια μετρήσεις κάθε μέρα που μας λένε αν θα χρειαστούμε ομπρέλα αύριο."}
-];
-document.getElementById('traces').innerHTML=traces.map((x,k)=>`<button class="trace" data-k="${k}"><span class="ico">${x.i}</span><b>${x.t}</b><span class="hint">Πάτησε για να δεις →</span><span class="more">${x.d}</span></button>`).join('');
-document.querySelectorAll('.trace').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
-
-const pioneers=[
- {y:"1786",n:"William Playfair",d:"Ο Σκωτσέζος μηχανικός και οικονομολόγος εφηύρε το <b>ραβδόγραμμα</b> και αργότερα το <b>διάγραμμα πίτας</b>. Ήθελε να δείξει το εμπόριο και την οικονομία με μια ματιά αντί για σελίδες με αριθμούς."},
- {y:"1854",n:"John Snow",d:"Σε μια επιδημία χολέρας στο Λονδίνο, ο γιατρός John Snow σημείωσε σε <b>χάρτη</b> πού ζούσαν οι ασθενείς. Τα σημάδια μαζεύονταν γύρω από μια αντλία νερού, κι έτσι φάνηκε από πού ερχόταν η αρρώστια."},
- {y:"1858",n:"Florence Nightingale",d:"Η νοσηλεύτρια Florence Nightingale σχεδίασε διαγράμματα («ρόδο») που έδειχναν ότι οι περισσότεροι στρατιώτες πέθαιναν από κακή υγιεινή κι όχι από τραύματα. Τα γραφήματά της βοήθησαν να <b>βελτιωθεί η υγειονομική περίθαλψη</b>."}
-];
-const tl=document.getElementById('tl'),tlBody=document.getElementById('tlBody');
-tl.innerHTML=pioneers.map((p,k)=>`<button data-k="${k}"><span class="dot">${p.y}</span><span class="nm">${p.n}</span></button>`).join('');
-function showP(k){tl.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==k));const p=pioneers[k];tlBody.innerHTML=`<h3>${p.n} · ${p.y}</h3><p>${p.d}</p>`}
-tl.querySelectorAll('button').forEach(b=>b.onclick=()=>showP(+b.dataset.k));showP(0);
-
-const cmp=[
- {tag:"Στόχος",cool:"Να εντυπωσιάσει με μια ματιά",human:"Να βοηθήσει να καταλάβουμε σε βάθος"},
- {tag:"Μορφή",cool:"Έτοιμα γραφήματα για όλα",human:"Σχέδιο φτιαγμένο για τα συγκεκριμένα δεδομένα· πρώτα σκίτσο"},
- {tag:"Δεδομένα",cool:"Απρόσωποι αριθμοί, «τέλειοι»",human:"Άνθρωποι, συνήθειες, ιστορίες, με τις ατέλειές τους"},
- {tag:"Αποτέλεσμα",cool:"Η συζήτηση τελειώνει",human:"Η συζήτηση ξεκινά"}
-];
-const cmpEl=document.getElementById('cmp');
-function showCmp(k){cmpEl.className='grid g4 cmp '+k;cmpEl.innerHTML=cmp.map(c=>`<div class="card"><div class="tag">${c.tag}</div><div class="val">${c[k]}</div></div>`).join('');
- document.querySelectorAll('#cmpSwitch button').forEach(b=>b.classList.toggle('on',b.dataset.k==k))}
-document.querySelectorAll('#cmpSwitch button').forEach(b=>b.onclick=()=>showCmp(b.dataset.k));showCmp('cool');
-
-const prs=[
- {t:"Τα δεδομένα είναι ανθρώπινα",d:"Πίσω από κάθε αριθμό υπάρχουν άνθρωποι, γνώσεις και συμπεριφορές. Το data humanism βλέπει τα δεδομένα ως κάτι ζωντανό, όχι ψυχρό."},
- {t:"Ένα μέγεθος δεν ταιριάζει σε όλους",d:"Τα έτοιμα γραφήματα δεν δουλεύουν για κάθε σύνολο δεδομένων. Τα σύνθετα δεδομένα συχνά χρειάζονται προσαρμοσμένες, μοναδικές οπτικοποιήσεις."},
- {t:"Σκίτσο πρώτα",d:"Ζωγραφίζοντας με το χέρι καταλαβαίνεις τα δεδομένα πριν πιάσεις ψηφιακά εργαλεία. Έμπνευση δίνουν και παλιές οπτικές γλώσσες, όπως η μουσική σημειογραφία και η γεωμετρική τέχνη, με απλά σχήματα και σύμβολα."},
- {t:"Οπτικές αφηγήσεις",d:"Οι καλές οπτικοποιήσεις λένε ιστορίες: συνδυάζουν διαφορετικές πηγές δεδομένων και μας δείχνουν συνδέσεις και βαθύτερα νοήματα."},
- {t:"Αγκάλιασε τις ατέλειες",d:"Τα δεδομένα τα συλλέγουν άνθρωποι, άρα μπορεί να έχουν λάθη. Όπως οι άνθρωποι, δεν είναι τέλεια, κι αυτό τα κάνει πιο οικεία. Ακρίβεια και ανθρώπινη σύνδεση μπορούν να συνυπάρχουν."}
-];
-document.getElementById('prs').innerHTML=prs.map((p,k)=>`<div class="card pr"><span class="plus">+</span><div class="num">0${k+1}</div><h3>${p.t}</h3><div class="body">${p.d}</div></div>`).join('');
-document.querySelectorAll('.pr').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
-
-const quiz=[
- {q:"Ποιος έφτιαξε τα πρώτα ραβδογράμματα και διαγράμματα πίτας;",o:["John Snow","William Playfair","Florence Nightingale"],a:1,f:"Ο William Playfair, στα τέλη του 18ου αιώνα."},
- {q:"Τι επιδιώκει το data humanism;",o:["Να εντυπωσιάζουν τα γραφήματα","Να κάνει τα δεδομένα κατανοητά και με νόημα για τους ανθρώπους","Να κρύβει τις ατέλειες των δεδομένων"],a:1,f:"Τα δεδομένα συνδέονται με την πραγματική ζωή."},
- {q:"Τι είναι ένα data portrait;",o:["Μια selfie φτιαγμένη από δεδομένα","Μια φωτογραφία με φίλτρα","Ένας πίνακας Excel"],a:0,f:"Μια προσωπική ιστορία ζωγραφισμένη με σχήματα και χρώματα."},
- {q:"Τι κάνουμε με τις ατέλειες στα δεδομένα μας;",o:["Τις σβήνουμε","Τις αγκαλιάζουμε","Ξεκινάμε από την αρχή"],a:1,f:"Οι ατέλειες κάνουν τα δεδομένα πιο ανθρώπινα."}
-];
-const qb=document.getElementById('quizBox');
-qb.innerHTML=quiz.map((q,k)=>`<div class="q"><b>${k+1}. ${q.q}</b><div class="opts">${q.o.map((o,j)=>`<button data-q="${k}" data-j="${j}">${o}</button>`).join('')}</div><div class="fb" id="fb${k}"></div></div>`).join('');
-qb.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=quiz[b.dataset.q],ok=+b.dataset.j===q.a;
- b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
- document.getElementById('fb'+b.dataset.q).textContent=(ok?'✓ Σωστά! ':'✗ Όχι ακριβώς. ')+q.f;});
-
 /* ---------------- portrait ---------------- */
 const C={europe:"#e63946",africa:"#4b3fc4",asia:"#9a9a9a",namerica:"#f2c12e",samerica:"#f07a2a",oceania:"#3bb38a"};
 const CONT=[["europe","Ευρώπη"],["africa","Αφρική"],["asia","Ασία"],["namerica","Βόρεια Αμερική"],["samerica","Νότια Αμερική"],["oceania","Ωκεανία"]];
@@ -537,36 +375,14 @@ $('randBtn').onclick=()=>{ans=randomAns();render();showQ()};
 $('resetBtn').onclick=()=>{ans={};cur=0;render();showQ()};
 
 function svgString(){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">${svgMarkup(ans)}</svg>`}
-function dl(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
-$('dlSvg').onclick=()=>{const u=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml'}));dl(u,'data-portrait.svg');setTimeout(()=>URL.revokeObjectURL(u),2000)};
+let DL=null;
+function dl(blob,name){ if(!DL)return; DL.save({filename:name,data:blob}).catch(e=>{if(e&&/unavailable|not_granted|capability|host_unavailable/.test(e.code)){$('dlPng').hidden=$('dlSvg').hidden=true}}) }
+$('dlPng').hidden=$('dlSvg').hidden=true;
+(async()=>{try{DL=await window.claude?.use?.("downloads")}catch(e){DL=null} if(DL){$('dlPng').hidden=$('dlSvg').hidden=false}})();
+$('dlSvg').onclick=()=>dl(new Blob([svgString()],{type:'image/svg+xml'}),'data-portrait.svg');
 $('dlPng').onclick=()=>{const img=new Image();const u=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml'}));
   img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1200);x.drawImage(img,0,0,1200,1200);URL.revokeObjectURL(u);
-    try{dl(c.toDataURL('image/png'),'data-portrait.png')}catch(e){$('dlSvg').click()}};img.src=u};
-
-/* hero example */
-$('heroPortrait').innerHTML=svgMarkup({age:30,born:'europe',live:'namerica',glass:'full',chrono:'night',bedH:0,wakeH:7,bed:12,wake:7,shower:'yes',pet:'cat',pets:3,phone:'iphone',night:'midup',tool:'pen',social:'extro',weekend:'relax',friends:8,money:'spend'});
-
-/* ---------------- printable sheet ---------------- */
-$('sheetGrid').innerHTML=Q.map((q,i)=>{
-  const lg=(q.opts?q.opts.map(([v,l,ic])=>[ic,l]):q.legend).map(([ic,l])=>`<div>${ic.replace(/width="40" height="40"/,'width="26" height="26"').replace(/width="22" height="22"/,'width="16" height="16"')}<span>${l}</span></div>`).join('');
-  return `<div class="card"><span class="n">${i+1}</span><h4>${q.title}</h4><p>${q.text}</p><div class="lg">${lg}</div></div>`}).join('');
-
-/* ---------------- reflection ---------------- */
-const refl=[
- ['Τα δεδομένα στην καθημερινότητα','Πώς πιστεύεις ότι χρησιμοποιούνται τα δεδομένα στην καθημερινή σου ζωή;'],
- ['Άλλοι τρόποι','Μπορείς να σκεφτείς άλλους τρόπους να οπτικοποιήσεις δεδομένα;'],
- ['Η εμπειρία','Πώς ένιωσες φτιάχνοντας το πορτρέτο σου; Άλλαξε ο τρόπος που βλέπεις τα δεδομένα σου;'],
- ['Τι έμαθες','Τι έμαθες για το data humanism;'],
- ['Δεδομένα & ιδιωτικότητα','Πώς νιώθεις για την ιδιωτικότητα των δεδομένων σου;'],
- ['Προστασία','Τι βήματα μπορείς να κάνεις για να προστατέψεις τα δεδομένα σου;']
-];
-$('reflGrid').innerHTML=refl.map(([t,q],i)=>`<div class="card"><h3>${t}</h3><p style="font-size:15px;margin:0">${q}</p><textarea id="r${i}" placeholder="Γράψε τη σκέψη σου…"></textarea></div>`).join('');
-$('copyRefl').onclick=()=>{const txt=refl.map(([t,q],i)=>`${q}\n${$('r'+i).value||'—'}`).join('\n\n');navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{$('copyRefl').textContent='✓ Αντιγράφηκε!';setTimeout(()=>$('copyRefl').textContent='📋 Αντιγραφή απαντήσεων',1800)})};
-
-/* nav highlight */
-const links=[...document.querySelectorAll('nav a')];
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('header[id],section[id]').forEach(s=>obs.observe(s));
+    c.toBlob(b=>{if(b)dl(b,'data-portrait.png')},'image/png')};img.src=u};
 
 render();showQ();
 </script>
