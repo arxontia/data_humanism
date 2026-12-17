@@ -128,6 +128,14 @@ nav a:hover,nav a.on{background:var(--ink);color:var(--paper)}
 .tools button{border:1.5px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 .legendOut{margin-top:14px;font-size:14px;color:var(--muted)}
 .legendOut span{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:3px 4px 0 0;color:var(--ink)}
+.donePanel{margin-top:20px;padding:20px;border:2px solid var(--ink);border-radius:16px;background:#fff6e0;box-shadow:4px 4px 0 var(--ink);animation:pop .5s ease-out}
+.donePanel[hidden]{display:none}
+.donePanel h3{margin-bottom:6px}
+.donePanel p{font-size:15px;color:#3a362f}
+.saveRow{display:flex;gap:10px;flex-wrap:wrap}
+.saveBtn{border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 20px;font-weight:600}
+.saveBtn:hover{transform:translateY(-1px)}
+.dlMsg{font-size:14px;color:var(--muted);margin-top:8px;min-height:1.2em}
 .pop{animation:pop .5s ease-out}
 @keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 
@@ -180,12 +188,22 @@ footer a{color:var(--ink)}
         <button id="prevBtn">← Πίσω</button>
         <button id="nextBtn" class="primary">Επόμενη →</button>
       </div>
+      <div class="donePanel" id="donePanel" hidden>
+        <h3>🎉 Το πορτρέτο σου είναι έτοιμο!</h3>
+        <p>Αποθήκευσέ το ως εικόνα για να το εκτυπώσεις, να το μοιραστείς ή να το συγκρίνεις με τα πορτρέτα των συμμαθητών και συμμαθητριών σου.</p>
+        <div class="saveRow">
+          <button class="saveBtn" data-fmt="png">⬇ Αποθήκευση PNG</button>
+          <button class="saveBtn" data-fmt="jpg">⬇ Αποθήκευση JPG</button>
+        </div>
+        <div class="dlMsg" id="dlMsg"></div>
+      </div>
       <div class="chips" id="chips"></div>
     </div>
     <div class="canvasBox">
       <div class="paper"><svg id="portrait" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg></div>
       <div class="tools">
-        <button id="dlPng">⬇ Αποθήκευση PNG</button>
+        <button id="dlPng">⬇ PNG</button>
+        <button id="dlJpg">⬇ JPG</button>
         <button id="dlSvg">⬇ SVG</button>
         <button id="randBtn">🎲 Τυχαίο παράδειγμα</button>
         <button id="resetBtn">↺ Από την αρχή</button>
@@ -356,7 +374,10 @@ function chips(){ $('chips').innerHTML=Q.map((q,i)=>`<button class="${isDone(q)?
   $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;showQ()}); }
 $('prevBtn').onclick=()=>{if(cur>0){cur--;showQ()}};
 $('nextBtn').onclick=()=>{ const q=Q[cur]; if(q.type==='range'&&ans[q.k]==null){ans[q.k]=q.def;lastKey=q.k;render();}
-  if(cur<Q.length-1){cur++;showQ()} else { showQ(); $('portrait').scrollIntoView({behavior:'smooth',block:'center'}); } };
+  if(cur<Q.length-1){cur++;showQ()} else { showQ(); showDone(); } };
+function showDone(){ const left=Q.length-Q.filter(isDone).length; const p=$('donePanel'); p.hidden=false;
+  $('dlMsg').textContent=left?`Έμειναν ${left} ερωτήσεις αναπάντητες. Μπορείς να τις συμπληρώσεις από τους αριθμούς παρακάτω ή να αποθηκεύσεις το πορτρέτο όπως είναι.`:'';
+  p.scrollIntoView({behavior:'smooth',block:'center'}); }
 
 function legendOut(){
   const L=[];const nm=k=>CONT.find(c=>c[0]===k)[1];
@@ -372,17 +393,32 @@ function randomAns(){const r=Math.random,pick=a=>a[Math.floor(r()*a.length)];con
    shower:pick(['yes','no']),pet:pick(['cat','dog','both','none']),pets:Math.floor(r()*8),phone:pick(['iphone','android']),night:pick(['top','midup','middown','bottom']),
    tool:pick(['pen','pencil']),social:pick(['extro','intro']),weekend:pick(['relax','adv']),friends:1+Math.floor(r()*10),money:pick(['save','spend','give'])}}
 $('randBtn').onclick=()=>{ans=randomAns();render();showQ()};
-$('resetBtn').onclick=()=>{ans={};cur=0;render();showQ()};
+$('resetBtn').onclick=()=>{ans={};cur=0;$('donePanel').hidden=true;render();showQ()};
 
 function svgString(){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="1200" height="1200">${svgMarkup(ans)}</svg>`}
 let DL=null;
-function dl(blob,name){ if(!DL)return; DL.save({filename:name,data:blob}).catch(e=>{if(e&&/unavailable|not_granted|capability|host_unavailable/.test(e.code)){$('dlPng').hidden=$('dlSvg').hidden=true}}) }
-$('dlPng').hidden=$('dlSvg').hidden=true;
-(async()=>{try{DL=await window.claude?.use?.("downloads")}catch(e){DL=null} if(DL){$('dlPng').hidden=$('dlSvg').hidden=false}})();
-$('dlSvg').onclick=()=>dl(new Blob([svgString()],{type:'image/svg+xml'}),'data-portrait.svg');
-$('dlPng').onclick=()=>{const img=new Image();const u=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml'}));
-  img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1200;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1200,1200);x.drawImage(img,0,0,1200,1200);URL.revokeObjectURL(u);
-    c.toBlob(b=>{if(b)dl(b,'data-portrait.png')},'image/png')};img.src=u};
+(async()=>{try{DL=await window.claude?.use?.("downloads")}catch(e){DL=null}})();
+// classic browser download (works when the page is opened as a normal file / website)
+function anchorDl(blob,name){const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+async function dl(blob,name){
+  if(DL){try{await DL.save({filename:name,data:blob});return}catch(e){/* fall back below */}}
+  try{anchorDl(blob,name)}catch(e){$('dlMsg').textContent='Η αποθήκευση δεν ήταν δυνατή εδώ. Δοκίμασε δεξί κλικ (ή παρατεταμένο πάτημα) πάνω στο πορτρέτο.'}
+}
+function stamp(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`}
+function saveImage(fmt){
+  const mime=fmt==='jpg'?'image/jpeg':'image/png';
+  const img=new Image();const u=URL.createObjectURL(new Blob([svgString()],{type:'image/svg+xml'}));
+  img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=1200;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,1200,1200);x.drawImage(img,0,0,1200,1200);URL.revokeObjectURL(u);
+    c.toBlob(b=>{if(b)dl(b,`data-portrait-${stamp()}.${fmt}`)},mime,0.95)};
+  img.onerror=()=>{URL.revokeObjectURL(u);$('dlMsg').textContent='Κάτι πήγε στραβά με τη δημιουργία της εικόνας. Δοκίμασε ξανά.'};
+  img.src=u;
+}
+$('dlSvg').onclick=()=>dl(new Blob([svgString()],{type:'image/svg+xml'}),`data-portrait-${stamp()}.svg`);
+$('dlPng').onclick=()=>saveImage('png');
+$('dlJpg').onclick=()=>saveImage('jpg');
+document.querySelectorAll('.saveBtn').forEach(b=>b.onclick=()=>saveImage(b.dataset.fmt));
 
 render();showQ();
 </script>
